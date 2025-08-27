@@ -2,6 +2,13 @@
 flywheel_structure/
 flywheel_cli/
 
+# Exported Flywheel data directories
+cli_export/
+**/cli_export/
+
+# API export directories
+flywheel_object_api_export/
+
 # Python cache files
 __pycache__/
 *.py[cod]

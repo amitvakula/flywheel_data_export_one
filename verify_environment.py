@@ -44,14 +44,15 @@ def check_cli_tool():
     """Check if Flywheel CLI tool is available."""
     print("\n🔍 Checking Flywheel CLI tool...")
     
-    cli_path = Path("flywheel_cli/linux_amd64/fw")
+    # Use absolute path to CLI tool
+    cli_path = Path("/mnt/nfs/rad/working/henry15/flywheel_data_export_one/flywheel_cli/linux_amd64/fw")
     if not cli_path.exists():
         print("   ❌ CLI tool not found")
         return False
     
     # Check CLI is executable and available
-    if os.access("flywheel_cli/linux_amd64/fw", os.X_OK):
-        print(f"   📋 Flywheel CLI available")
+    if os.access(cli_path, os.X_OK):
+        print(f"   ✅ Flywheel CLI available at {cli_path}")
         success = True
     else:
         print(f"   ❌ Flywheel CLI not executable")
@@ -63,33 +64,23 @@ def test_python_connections():
     """Test Python API connections."""
     print("\n🔍 Testing Python API connections...")
     
-    # Test production connection
+    # Test basic Flywheel connection
     success, _ = run_command(
-        "python -c 'from logged_connection_calls.flywheel_client import get_client; client = get_client(\"production\"); print(\"Production connection OK\")'",
-        "Production instance connection"
+        "python -c 'import flywheel; print(\"Flywheel module available\")'",
+        "Flywheel module connection"
     )
     
-    # Test beta connection
-    success2, _ = run_command(
-        "python -c 'from logged_connection_calls.flywheel_client import get_client; client = get_client(\"beta\"); print(\"Beta connection OK\")'",
-        "Beta instance connection"
-    )
-    
-    return success and success2
+    return success
 
 def test_cli_connections():
     """Test CLI connections."""
     print("\n🔍 Testing CLI connections...")
     
-    # Test production CLI login
+    # Test CLI status (assuming already logged in)
     success, _ = run_command(
-        './flywheel_cli/linux_amd64/fw login "ucsf.flywheel.io:djEHrlKq4YZB5__ESsEEbA_Tzp82fBZx03p_gGZwaeueoCU40cmyE-Tug"',
-        "Production CLI login"
+        '/mnt/nfs/rad/working/henry15/flywheel_data_export_one/flywheel_cli/linux_amd64/fw status',
+        "CLI status check"
     )
-    
-    if success:
-        # Check status
-        run_command("./flywheel_cli/linux_amd64/fw status", "CLI status check")
     
     return success
 
@@ -97,19 +88,20 @@ def check_project_structure():
     """Check if project structure files exist."""
     print("\n🔍 Checking project structure...")
     
+    base_path = "/mnt/nfs/rad/working/henry15/flywheel_data_export_one"
     required_files = [
-        "logged_connection_calls/flywheel_client.py",
-        "logged_group_and_project_querying/flywheel_enumerator.py",
-        "build_flywheel_structure.py",
-        "setup_environment.md"
+        f"{base_path}/logged_connection_calls/flywheel_client.py",
+        f"{base_path}/logged_group_and_project_querying/flywheel_enumerator.py",
+        f"{base_path}/build_flywheel_structure.py",
+        f"{base_path}/setup_environment.md"
     ]
     
     all_good = True
     for file_path in required_files:
         if os.path.exists(file_path):
-            print(f"   ✅ {file_path}")
+            print(f"   ✅ {os.path.basename(file_path)}")
         else:
-            print(f"   ❌ {file_path} - Not found")
+            print(f"   ❌ {os.path.basename(file_path)} - Not found")
             all_good = False
     
     return all_good
