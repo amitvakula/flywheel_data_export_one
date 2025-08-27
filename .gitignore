@@ -1,0 +1,22 @@
+# Flywheel data export folders (large data, not needed in repo)
+flywheel_structure/
+flywheel_cli/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Log files
+*.log
+
+# Environment files
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

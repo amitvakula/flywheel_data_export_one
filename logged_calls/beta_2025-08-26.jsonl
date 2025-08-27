@@ -1,0 +1,4 @@
+{"timestamp": "2025-08-26T15:07:33.614415", "instance": "beta", "host": "ucsfbeta.flywheel.io", "category": "connection", "method": "connect", "parameters": {"instance": "beta", "host": "ucsfbeta.flywheel.io"}, "result": {"success": true, "user_email": "Amit.Akula@ucsf.edu"}}
+{"timestamp": "2025-08-26T15:07:33.716255", "instance": "beta", "host": "ucsfbeta.flywheel.io", "category": "group", "method": "get_all_groups", "parameters": {}, "result": {"success": true, "count": 3}}
+{"timestamp": "2025-08-26T15:07:34.117586", "instance": "beta", "host": "ucsfbeta.flywheel.io", "category": "project", "method": "get_all_projects", "parameters": {}, "result": {"success": true, "count": 28}}
+{"timestamp": "2025-08-26T15:07:34.118904", "instance": "beta", "host": "ucsfbeta.flywheel.io", "category": "hierarchy", "method": "get_hierarchy_summary", "parameters": {}, "result": {"success": true, "summary": {"total_groups": 3, "total_projects": 28, "groups_with_projects": 3}}}
